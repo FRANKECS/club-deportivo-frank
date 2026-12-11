@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:title="Partidos y Resultados" app:navigationIcon="@drawable/ic_back" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- 1. Seleccionar Campeonato -->
+            <TextView style="@style/Club.Seccion"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="1. Seleccione un Campeonato" android:layout_marginBottom="8dp" />
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvCampeonatosSeleccion"
+                android:layout_width="match_parent" android:layout_height="150dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- 2. Programar Partido -->
+            <TextView style="@style/Club.Seccion"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="2. Programar Nuevo Partido" android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp" android:hint="Jornada (ej. Fecha 1)">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etJornada"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginEnd="4dp" android:hint="Equipo Local">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etLocal"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="4dp" android:hint="Equipo Visitante">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etVisitante"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" android:hint="Fecha (YYYY-MM-DD)">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etFecha"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button android:id="@+id/btnProgramar"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Programar Partido" android:layout_marginBottom="16dp" />
+
+            <!-- 3. Lista de Partidos -->
+            <TextView style="@style/Club.Seccion"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="3. Partidos del Campeonato Seleccionado" android:layout_marginBottom="8dp" />
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvPartidos"
+                android:layout_width="match_parent" android:layout_height="220dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="?attr/colorSurface">
+
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:title="Gestión de Torneos" app:titleCentered="true" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="24dp">
+
+            <TextView style="@style/Club.Seccion"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Módulo de Competición" android:layout_marginBottom="16dp" />
+
+            <Button android:id="@+id/btnCampeonatos"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="🏆 Gestionar Campeonatos" android:layout_marginBottom="12dp"
+                android:paddingVertical="12dp" />
+
+            <Button android:id="@+id/btnEquipos"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="🛡️ Gestionar Equipos" android:layout_marginBottom="12dp"
+                android:paddingVertical="12dp" />
+
+            <Button android:id="@+id/btnInscripcion"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="📝 Inscribir Equipos en Torneo" android:layout_marginBottom="12dp"
+                android:paddingVertical="12dp" />
+
+            <Button android:id="@+id/btnPartidos"
+                style="@style/Widget.Material3.Button.ElevatedButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="⚽ Partidos y Resultados"
+                android:paddingVertical="12dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
